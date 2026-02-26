@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "name": "vault_manager",
+  "description": "Skills for managing the AI Employee vault",
+  "tools": [
+    {
+      "name": "read_dashboard",
+      "description": "Read the current dashboard status",
+      "input_schema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "update_dashboard",
+      "description": "Update the dashboard with new information",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "activity": {
+            "type": "string",
+            "description": "The activity to add to the dashboard"
+          }
+        },
+        "required": ["activity"]
+      }
+    },
+    {
+      "name": "create_todo",
+      "description": "Create a new task in the Needs_Action folder",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The title of the task"
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed description of what needs to be done"
+          },
+          "priority": {
+            "type": "string",
+            "description": "Priority level: low, medium, or high",
+            "enum": ["low", "medium", "high"]
+          }
+        },
+        "required": ["title", "description"]
+      }
+    },
+    {
+      "name": "check_needs_action",
+      "description": "Check for pending tasks in the Needs_Action folder",
+      "input_schema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_company_handbook",
+      "description": "Retrieve the company handbook with rules and guidelines",
+      "input_schema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}
